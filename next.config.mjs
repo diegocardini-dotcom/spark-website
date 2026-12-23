@@ -18,6 +18,16 @@ const nextConfig = {
       { source: '/parmegiano/', destination: '/parmegiano/index.html', permanent: false },
     ];
   },
+  // Vista previa para cliente: URL limpia y fuera de buscadores.
+  async rewrites() {
+    return [{ source: '/boetsch-propiedades', destination: '/boetsch-propiedades/index.html' }];
+  },
+  async headers() {
+    return ['/boetsch-propiedades', '/boetsch-propiedades/:path*'].map((source) => ({
+      source,
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet, noimageindex' }],
+    }));
+  },
 };
 
 export default nextConfig;
